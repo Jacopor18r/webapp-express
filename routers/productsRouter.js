@@ -9,6 +9,8 @@ const sendError = (res, status, message) =>
         status,
     });
 
+const isStringValid = value => typeof value === 'string' && value.trim() !== '';
+
 // INDEX
 router.get('/', async (req, res) => {
 
@@ -60,10 +62,34 @@ router.get('/:id', async (req, res) => {
 });
 
 // STORE
-router.post('/', (req, res) => {
-    const body = req.body;
-    console.log(body);
-    res.send('Creazione di un nuovo prodotto');
+router.post('/', async (req, res) => {
+    const { title, description, price, isPublic, categoryId } = req.body;
+
+    if (!isStringValid(title) || !isStringValid(description)) {
+        return sendError(res, 400, 'Titolo e Descrizione obbligatori');
+    }
+
+    const category = await prisma.category.findUnique({
+        where: {
+            id: categoryId,
+        },
+    });
+
+    if (!category) {
+        return sendError(res, 400, 'Id categoria non valido');
+    }
+
+    const newProduct = await prisma.product.create({
+        data: {
+            title,
+            description,
+            price,
+            isPublic,
+            categoryId,
+        },
+    });
+
+    res.status(201).json(newProduct);
 });
 
 // UPDATE
@@ -73,9 +99,30 @@ router.put('/:id', (req, res) => {
 });
 
 // DESTROY
-router.delete('/:id', (req, res) => {
-    const idProduct = Number(req.params.id);
-    res.send(`Eliminazione del prodotto ${idProduct}`);
+router.delete('/:id', async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id)) {
+        return sendError(res, 400, 'Id prodotto non valido');
+    }
+
+    const product = await prisma.product.findUnique({
+        where: {
+            id,
+        },
+    });
+
+    if (!product) {
+        return sendError(res, 404, 'Prodotto non trovato');
+    }
+
+    await prisma.product.delete({
+        where: {
+            id,
+        },
+    });
+
+    res.sendStatus(204);
 });
 
 export default router;
