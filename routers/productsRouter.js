@@ -93,9 +93,38 @@ router.post('/', async (req, res) => {
 });
 
 // UPDATE
-router.put('/:id', (req, res) => {
-    const idProduct = Number(req.params.id);
-    res.send(`Modifica del prodotto ${idProduct}`);
+router.put('/:id', async (req, res) => {
+    const id = Number(req.params.id);
+
+    const { title, description, price, isPublic, categoryId } = req.body;
+
+    if (categoryId !== undefined) {
+        const category = await prisma.category.findUnique({
+            where: {
+                id: categoryId,
+            },
+        });
+
+        if (!category) {
+            sendError(res, 400, 'Id categoria non valido');
+            return;
+        }
+    }
+
+    const updatedProduct = await prisma.product.update({
+        where: {
+            id,
+        },
+        data: {
+            title,
+            description,
+            price,
+            isPublic,
+            categoryId,
+        },
+    });
+
+    res.json(updatedProduct);
 });
 
 // DESTROY
