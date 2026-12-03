@@ -39,10 +39,10 @@ async function main() {
     const products = [];
     for (let index = 0; index < 30; index++) {
         products.push({
-            title: faker.commerce.productName() + ' ' + (index + 1),
-            description: faker.lorem.paragraphs({ min: 1, max: 3 }),
+            title: faker.lorem.sentence({ min: 4, max: 8 }),
+            description: faker.lorem.paragraphs({ min: 3, max: 8 }),
             price: Number(faker.commerce.price({ min: 20, max: 900 })),
-            isPublic: true,
+            isPublic: faker.datatype.boolean(),
             categoryId: faker.helpers.arrayElement(leafCategories).id,
         })
     }

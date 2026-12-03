@@ -11,35 +11,6 @@ const isStringValid = value => typeof value === 'string' && value.trim() !== '';
 export async function index(req, res) {
 
     const limitProducts = req.query.limit;
-    const categoryId = req.query.categoryId ? Number(req.query.categoryId) : undefined;
-
-    const where = {
-        isPublic: true
-    };
-
-    if (categoryId !== undefined) {
-
-        if (!Number.isInteger(categoryId)) {
-            return sendError(res, 400, 'Id categoria non valido');
-        }
-
-        const category = await prisma.category.findUnique({
-            where: {
-                id: categoryId,
-            },
-            include: {
-                children: true,
-            },
-        });
-
-        if (!category) {
-            return sendError(res, 404, 'Categoria non presente');
-        }
-
-        where.categoryId = {
-            in: [category.id, ...category.children.map(child => child.id)],
-        };
-    }
 
     const products = await prisma.product.findMany({
         select: {
@@ -48,14 +19,10 @@ export async function index(req, res) {
             description: true,
             price: true,
             isPublic: true,
-            category: {
-                select: {
-                    id: true,
-                    name: true,
-                },
-            },
         },
-        where,
+        where: {
+            isPublic: true
+        },
         take: limitProducts ? Number(limitProducts) : undefined,
     });
 
