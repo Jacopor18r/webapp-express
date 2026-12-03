@@ -25,10 +25,13 @@ model Product {
 }
 
 model Category {
-  id          Int       @id @default(autoincrement())
-  name        String    @unique @db.VarChar(50)
-  description String?   @db.Text
-  createAt    DateTime  @default(now())
-  updateAt    DateTime  @updatedAt
+  id          Int        @id @default(autoincrement())
+  name        String     @unique @db.VarChar(50)
+  description String?    @db.Text
+  createAt    DateTime   @default(now())
+  updateAt    DateTime   @updatedAt
+  parentId    Int?
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
   products    Product[]
 }

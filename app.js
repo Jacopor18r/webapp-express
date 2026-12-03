@@ -1,5 +1,7 @@
 import express from 'express';
+import cors from 'cors';
 import productsRouter from './routers/productsRouter.js';
+import categoriesRouter from './routers/categoriesRouter.js';
 import errorsHandler from './Middlewares/errorsHandler.js';
 import notFound from './Middlewares/notFound.js';
 
@@ -8,6 +10,7 @@ const app = express();
 const port = process.env.APP_PORT || 3001;
 
 // Middleware 
+app.use(cors());
 app.use(express.json());
 
 // Routers, una rotta di prova
@@ -16,6 +19,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/products', productsRouter);
+app.use('/categories', categoriesRouter);
 
 app.use(notFound);
 app.use(errorsHandler);

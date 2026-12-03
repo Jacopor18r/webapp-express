@@ -4,7 +4,7 @@ import prisma from "../libs/prismaClient.js";
 async function main() {
     console.log("Seeder avviato");
 
-    await prisma.product.deleteMany()
+    await prisma.product.deleteMany();
     await prisma.category.deleteMany();
 
     const categoriesNames = faker.helpers
@@ -15,16 +15,35 @@ async function main() {
         data: categoriesNames
     });
 
-    const categories = await prisma.category.findMany();
+    const parents = await prisma.category.findMany();
+
+    const leafCategories = [];
+
+    for (let parentIndex = 0; parentIndex < parents.length; parentIndex++) {
+        const parent = parents[parentIndex];
+        const childrenNames = faker.helpers.uniqueArray(faker.commerce.department, 3);
+
+        for (let childIndex = 0; childIndex < childrenNames.length; childIndex++) {
+            const child = await prisma.category.create({
+                data: {
+                    name: parent.name + ' - ' + childrenNames[childIndex],
+                    description: faker.commerce.productDescription(),
+                    parentId: parent.id,
+                },
+            });
+
+            leafCategories.push(child);
+        }
+    }
 
     const products = [];
-    for (let index = 0; index < 15; index++) {
+    for (let index = 0; index < 30; index++) {
         products.push({
-            title: faker.lorem.sentence({ min: 4, max: 8 }),
-            description: faker.lorem.paragraphs({ min: 3, max: 8 }),
-            price: Number(faker.commerce.price({ min: 3, max: 5 })),
-            isPublic: faker.datatype.boolean(),
-            categoryId: faker.helpers.arrayElement(categories).id,
+            title: faker.commerce.productName() + ' ' + (index + 1),
+            description: faker.lorem.paragraphs({ min: 1, max: 3 }),
+            price: Number(faker.commerce.price({ min: 20, max: 900 })),
+            isPublic: true,
+            categoryId: faker.helpers.arrayElement(leafCategories).id,
         })
     }
 

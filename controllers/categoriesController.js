@@ -1,0 +1,87 @@
+import prisma from '../libs/prismaClient.js';
+
+const sendError = (res, status, message) =>
+    res.status(status).json({
+        error: message,
+        status,
+    });
+
+const isStringValid = value => typeof value === 'string' && value.trim() !== '';
+
+export async function index(req, res) {
+
+    const categories = await prisma.category.findMany({
+        where: {
+            parentId: null,
+        },
+        include: {
+            children: true,
+        },
+        orderBy: {
+            name: 'asc',
+        },
+    });
+
+    res.json(categories);
+}
+
+export async function show(req, res) {
+
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id)) {
+        return sendError(res, 400, 'Id categoria non valido');
+    }
+
+    const category = await prisma.category.findUnique({
+        where: {
+            id,
+        },
+        include: {
+            parent: true,
+            children: true,
+            products: {
+                where: {
+                    isPublic: true,
+                },
+            },
+        },
+    });
+
+    if (!category) {
+        return sendError(res, 404, 'Categoria non presente');
+    }
+
+    res.json(category);
+}
+
+export async function store(req, res) {
+
+    const { name, description, parentId } = req.body;
+
+    if (!isStringValid(name)) {
+        return sendError(res, 400, 'Nome categoria obbligatorio');
+    }
+
+    if (parentId !== undefined && parentId !== null) {
+        const parent = await prisma.category.findUnique({
+            where: {
+                id: parentId,
+            },
+        });
+
+        if (!parent) {
+            return sendError(res, 400, 'Id categoria padre non valido');
+        }
+    }
+
+    const newCategory = await prisma.category.create({
+        data: {
+            name,
+            description,
+            parentId,
+        },
+    });
+
+    res.status(201).json(newCategory);
+}
