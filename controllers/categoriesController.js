@@ -11,11 +11,19 @@ const isStringValid = value => typeof value === 'string' && value.trim() !== '';
 export async function index(req, res) {
 
     const categories = await prisma.category.findMany({
+        select: {
+            id: true,
+            name: true,
+            description: true,
+            children: {
+                select: {
+                    id: true,
+                    name: true,
+                },
+            },
+        },
         where: {
             parentId: null,
-        },
-        include: {
-            children: true,
         },
         orderBy: {
             name: 'asc',
