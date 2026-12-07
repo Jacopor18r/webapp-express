@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `category` CHANGE `createAt` `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3);
+
+-- AlterTable
+ALTER TABLE `product` CHANGE `createAt` `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3);

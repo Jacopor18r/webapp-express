@@ -63,6 +63,8 @@ export async function show(req, res) {
     res.json(category);
 }
 
+
+// capire se tenerla e quindi aggiungere anche la update e destroy oppure no
 export async function store(req, res) {
 
     const { name, description, parentId } = req.body;

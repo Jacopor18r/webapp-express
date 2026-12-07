@@ -18,7 +18,7 @@ model Product {
   description String?  @db.Text
   price       Decimal  @db.Decimal(8, 2)
   isPublic    Boolean  @default(false)
-  createAt    DateTime @default(now())
+  createdAt   DateTime @default(now())
   updateAt    DateTime @updatedAt
   categoryId  Int
   category    Category @relation(fields: [categoryId], references: [id])
@@ -28,7 +28,7 @@ model Category {
   id          Int        @id @default(autoincrement())
   name        String     @unique @db.VarChar(50)
   description String?    @db.Text
-  createAt    DateTime   @default(now())
+  createdAt   DateTime   @default(now())
   updateAt    DateTime   @updatedAt
   parentId    Int?
   parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
