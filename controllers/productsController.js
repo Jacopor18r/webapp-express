@@ -62,6 +62,7 @@ export async function show(req, res) {
 export async function store(req, res) {
 
     const { title, description, price, isPublic, categoryId } = req.body;
+    const image = req.file ? `uploads/${req.file.filename}` : null;
 
     if (!isStringValid(title) || !isStringValid(description)) {
         return sendError(res, 400, 'Titolo e Descrizione obbligatori');
@@ -69,7 +70,7 @@ export async function store(req, res) {
 
     const category = await prisma.category.findUnique({
         where: {
-            id: categoryId,
+            id: Number(categoryId),
         },
     });
 
@@ -82,8 +83,9 @@ export async function store(req, res) {
             title,
             description,
             price,
-            isPublic,
-            categoryId,
+            isPublic: isPublic === "true",
+            categoryId: Number(categoryId),
+            image,
         },
     });
 
@@ -95,11 +97,12 @@ export async function update(req, res) {
     const id = Number(req.params.id);
 
     const { title, description, price, isPublic, categoryId } = req.body;
+    const image = req.file ? `uploads/${req.file.filename}` : undefined;
 
     if (categoryId !== undefined) {
         const category = await prisma.category.findUnique({
             where: {
-                id: categoryId,
+                id: Number(categoryId),
             },
         });
 
@@ -117,8 +120,9 @@ export async function update(req, res) {
             title,
             description,
             price,
-            isPublic,
-            categoryId,
+            isPublic: isPublic ? isPublic === "true" : undefined,
+            categoryId: categoryId ? Number(categoryId) : undefined,
+            image,
         },
     });
 
