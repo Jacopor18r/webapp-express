@@ -17,6 +17,7 @@ model Product {
   title       String   @unique
   description String?  @db.Text
   price       Decimal  @db.Decimal(8, 2)
+  image       String?
   isPublic    Boolean  @default(false)
   createdAt   DateTime @default(now())
   updateAt    DateTime @updatedAt

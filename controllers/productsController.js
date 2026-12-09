@@ -24,6 +24,9 @@ export async function index(req, res) {
             isPublic: true
         },
         take: limitProducts ? Number(limitProducts) : undefined,
+        orderBy: {
+            id: 'desc'
+        }
     });
 
     res.json(products);
