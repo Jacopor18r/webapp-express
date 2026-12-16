@@ -1,4 +1,6 @@
+import path from 'path';
 import prisma from '../libs/prismaClient.js';
+import fs from 'fs/promises'
 
 const sendError = (res, status, message) =>
     res.status(status).json({
@@ -153,6 +155,10 @@ export async function destroy(req, res) {
             id,
         },
     });
+
+    if (product.image) {
+        await fs.unlink(path.join(process.cwd(), 'public', product.image));
+    }
 
     res.sendStatus(204);
 }
