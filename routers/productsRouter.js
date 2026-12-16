@@ -14,7 +14,7 @@ router.get('/:id', show);
 router.post('/', upload.single('image'), store);
 
 // UPDATE
-router.put('/:id', upload.single('image'), update);
+router.patch('/:id', upload.single('image'), update);
 
 // DESTROY
 router.delete('/:id', destroy);
