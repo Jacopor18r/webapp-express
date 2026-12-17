@@ -21,6 +21,7 @@ export async function index(req, res) {
             description: true,
             price: true,
             isPublic: true,
+            isAvailable: true,
             image: true,
         },
         where: {
@@ -64,7 +65,7 @@ export async function show(req, res) {
 
 export async function store(req, res) {
 
-    const { title, description, price, isPublic, categoryId } = req.body;
+    const { title, description, price, isPublic, isAvailable, categoryId } = req.body;
     const image = req.file ? `uploads/${req.file.filename}` : null;
 
     if (!isStringValid(title) || !isStringValid(description)) {
@@ -87,6 +88,7 @@ export async function store(req, res) {
             description,
             price,
             isPublic: isPublic === "true",
+            isAvailable: isAvailable === "true",
             categoryId: Number(categoryId),
             image,
         },
@@ -99,7 +101,7 @@ export async function update(req, res) {
 
     const id = Number(req.params.id);
 
-    const { title, description, price, isPublic, categoryId } = req.body;
+    const { title, description, price, isPublic, isAvailable, categoryId } = req.body;
     const image = req.file ? `uploads/${req.file.filename}` : undefined;
 
     if (categoryId !== undefined) {
@@ -124,6 +126,7 @@ export async function update(req, res) {
             description,
             price,
             isPublic: isPublic ? isPublic === "true" : undefined,
+            isAvailable: isAvailable ? isAvailable === "true" : undefined,
             categoryId: categoryId ? Number(categoryId) : undefined,
             image,
         },

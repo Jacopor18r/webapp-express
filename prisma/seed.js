@@ -43,6 +43,7 @@ async function main() {
             description: faker.lorem.paragraphs({ min: 3, max: 8 }),
             price: Number(faker.commerce.price({ min: 20, max: 900 })),
             isPublic: faker.datatype.boolean(),
+            isAvailable: faker.datatype.boolean(),
             categoryId: faker.helpers.arrayElement(leafCategories).id,
         })
     }
