@@ -9,7 +9,7 @@ const router = express.Router()
 router.get('/', optionalJWT, index);
 
 // SHOW
-router.get('/:id', show);
+router.get('/:id', optionalJWT, show);
 
 // STORE
 router.post('/', checkJwt, isOwner, upload.single('image'), store);

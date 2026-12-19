@@ -38,6 +38,7 @@ export async function index(req, res) {
 export async function show(req, res) {
 
     const id = Number(req.params.id);
+    const isOwnerReq = req.auth?.payload.sub === process.env.OWNER_ID;
 
     if (!Number.isInteger(id)) {
         return sendError(res, 400, 'Id prodotto non valido')
@@ -55,7 +56,7 @@ export async function show(req, res) {
         },
     });
 
-    if (!product) {
+    if (!product || (!product.isPublic && !isOwnerReq)) {
         return sendError(res, 404, 'Prodotto non presente')
     }
 
