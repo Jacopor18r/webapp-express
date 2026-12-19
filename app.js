@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import productsRouter from './routers/productsRouter.js';
 import categoriesRouter from './routers/categoriesRouter.js';
+import subcategoriesRouter from './routers/subcategoriesRouter.js';
 import errorsHandler from './Middlewares/errorsHandler.js';
 import notFound from './Middlewares/notFound.js';
 
@@ -24,6 +25,7 @@ app.get('/', (req, res) => {
 
 app.use('/products', productsRouter);
 app.use('/categories', categoriesRouter);
+app.use('/subcategories', subcategoriesRouter);
 
 app.use(notFound);
 app.use(errorsHandler);

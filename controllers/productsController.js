@@ -13,7 +13,12 @@ const isStringValid = value => typeof value === 'string' && value.trim() !== '';
 export async function index(req, res) {
 
     const limitProducts = req.query.limit;
+    const categoryId = req.query.categoryId ? Number(req.query.categoryId) : undefined;
     const isOwnerReq = req.auth?.payload.sub === process.env.OWNER_ID;
+
+    if (categoryId !== undefined && !Number.isInteger(categoryId)) {
+        return sendError(res, 400, 'ID categoria non valido');
+    }
 
     const products = await prisma.product.findMany({
         select: {
@@ -25,7 +30,10 @@ export async function index(req, res) {
             isAvailable: true,
             image: true,
         },
-        where: isOwnerReq ? undefined : { isPublic: true },
+        where: {
+            ...(isOwnerReq ? {} : { isPublic: true }),
+            ...(categoryId !== undefined ? { categoryId } : {}),
+        },
         take: limitProducts ? Number(limitProducts) : undefined,
         orderBy: {
             id: 'desc'
@@ -49,7 +57,11 @@ export async function show(req, res) {
             id,
         },
         include: {
-            category: true,
+            category: {
+                include: {
+                    parent: true,
+                },
+            },
         },
         omit: {
             categoryId: true,

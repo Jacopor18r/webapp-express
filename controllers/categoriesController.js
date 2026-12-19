@@ -15,12 +15,7 @@ export async function index(req, res) {
             id: true,
             name: true,
             description: true,
-            children: {
-                select: {
-                    id: true,
-                    name: true,
-                },
-            },
+            image: true,
         },
         where: {
             parentId: null,
@@ -68,15 +63,22 @@ export async function show(req, res) {
 export async function store(req, res) {
 
     const { name, description, parentId } = req.body;
+    const image = req.file ? `uploads/${req.file.filename}` : null;
 
     if (!isStringValid(name)) {
         return sendError(res, 400, 'Il nome della categoria è obbligatorio');
     }
 
-    if (parentId !== undefined && parentId !== null) {
+    const parentIdValue = parentId !== undefined && parentId !== null && parentId !== '' ? Number(parentId) : null;
+
+    if (parentIdValue !== null) {
+        if (!Number.isInteger(parentIdValue)) {
+            return sendError(res, 400, 'ID categoria padre non valido');
+        }
+
         const parent = await prisma.category.findUnique({
             where: {
-                id: parentId,
+                id: parentIdValue,
             },
         });
 
@@ -89,7 +91,8 @@ export async function store(req, res) {
         data: {
             name,
             description,
-            parentId,
+            image,
+            parentId: parentIdValue,
         },
     });
 
