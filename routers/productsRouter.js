@@ -1,12 +1,12 @@
 import express from 'express';
 import { destroy, index, show, store, update } from '../controllers/productsController.js';
 import upload from '../Middlewares/upload.js';
-import { checkJwt, isOwner } from '../Middlewares/auth.js';
+import { checkJwt, isOwner, optionalJWT } from '../Middlewares/auth.js';
 
 const router = express.Router()
 
 // INDEX
-router.get('/', index);
+router.get('/', optionalJWT, index);
 
 // SHOW
 router.get('/:id', show);

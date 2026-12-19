@@ -13,6 +13,7 @@ const isStringValid = value => typeof value === 'string' && value.trim() !== '';
 export async function index(req, res) {
 
     const limitProducts = req.query.limit;
+    const isOwnerReq = req.auth?.payload.sub === process.env.OWNER_ID;
 
     const products = await prisma.product.findMany({
         select: {
@@ -24,9 +25,7 @@ export async function index(req, res) {
             isAvailable: true,
             image: true,
         },
-        where: {
-            isPublic: true
-        },
+        where: isOwnerReq ? undefined : { isPublic: true },
         take: limitProducts ? Number(limitProducts) : undefined,
         orderBy: {
             id: 'desc'
