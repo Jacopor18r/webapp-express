@@ -1,6 +1,7 @@
 import express from 'express';
 import { destroy, index, show, store, update } from '../controllers/productsController.js';
 import upload from '../Middlewares/upload.js';
+import { checkJwt, isOwner } from '../Middlewares/auth.js';
 
 const router = express.Router()
 
@@ -11,13 +12,13 @@ router.get('/', index);
 router.get('/:id', show);
 
 // STORE
-router.post('/', upload.single('image'), store);
+router.post('/', checkJwt, isOwner, upload.single('image'), store);
 
 // UPDATE
-router.patch('/:id', upload.single('image'), update);
+router.patch('/:id', checkJwt, isOwner, upload.single('image'), update);
 
 // DESTROY
-router.delete('/:id', destroy);
+router.delete('/:id', checkJwt, isOwner, destroy);
 
 export default router;
 
