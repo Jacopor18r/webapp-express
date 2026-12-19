@@ -1,4 +1,4 @@
-import 'dotenv/config'
+import 'dotenv/config';
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../generated/prisma/index.js";
 
@@ -7,4 +7,4 @@ const prisma = new PrismaClient({
     adapter,
 });
 
-export default prisma
+export default prisma;

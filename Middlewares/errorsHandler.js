@@ -10,4 +10,4 @@ function errorsHandler(err, req, res, next) {
     res.json({ error: err.message });
 }
 
-export default errorsHandler
+export default errorsHandler;

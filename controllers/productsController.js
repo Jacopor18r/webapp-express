@@ -1,6 +1,6 @@
 import path from 'path';
 import prisma from '../libs/prismaClient.js';
-import fs from 'fs/promises'
+import fs from 'fs/promises';
 
 const sendError = (res, status, message) =>
     res.status(status).json({
@@ -41,7 +41,7 @@ export async function show(req, res) {
     const isOwnerReq = req.auth?.payload.sub === process.env.OWNER_ID;
 
     if (!Number.isInteger(id)) {
-        return sendError(res, 400, 'Id prodotto non valido')
+        return sendError(res, 400, 'ID prodotto non valido');
     }
 
     const product = await prisma.product.findUnique({
@@ -57,7 +57,7 @@ export async function show(req, res) {
     });
 
     if (!product || (!product.isPublic && !isOwnerReq)) {
-        return sendError(res, 404, 'Prodotto non presente')
+        return sendError(res, 404, 'Prodotto non trovato');
     }
 
     res.json(product);
@@ -69,7 +69,7 @@ export async function store(req, res) {
     const image = req.file ? `uploads/${req.file.filename}` : null;
 
     if (!isStringValid(title) || !isStringValid(description)) {
-        return sendError(res, 400, 'Titolo e Descrizione obbligatori');
+        return sendError(res, 400, 'Titolo e descrizione sono obbligatori');
     }
 
     const category = await prisma.category.findUnique({
@@ -79,7 +79,7 @@ export async function store(req, res) {
     });
 
     if (!category) {
-        return sendError(res, 400, 'Id categoria non valido');
+        return sendError(res, 400, 'ID categoria non valido');
     }
 
     const newProduct = await prisma.product.create({
@@ -112,8 +112,7 @@ export async function update(req, res) {
         });
 
         if (!category) {
-            sendError(res, 400, 'Id categoria non valido');
-            return;
+            return sendError(res, 400, 'ID categoria non valido');
         }
     }
 
@@ -140,7 +139,7 @@ export async function destroy(req, res) {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id)) {
-        return sendError(res, 400, 'Id prodotto non valido');
+        return sendError(res, 400, 'ID prodotto non valido');
     }
 
     const product = await prisma.product.findUnique({
@@ -165,7 +164,4 @@ export async function destroy(req, res) {
 
     res.sendStatus(204);
 }
-
-
-
 

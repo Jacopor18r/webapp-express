@@ -38,7 +38,7 @@ export async function show(req, res) {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id)) {
-        return sendError(res, 400, 'Id categoria non valido');
+        return sendError(res, 400, 'ID categoria non valido');
     }
 
     const category = await prisma.category.findUnique({
@@ -57,7 +57,7 @@ export async function show(req, res) {
     });
 
     if (!category) {
-        return sendError(res, 404, 'Categoria non presente');
+        return sendError(res, 404, 'Categoria non trovata');
     }
 
     res.json(category);
@@ -70,7 +70,7 @@ export async function store(req, res) {
     const { name, description, parentId } = req.body;
 
     if (!isStringValid(name)) {
-        return sendError(res, 400, 'Nome categoria obbligatorio');
+        return sendError(res, 400, 'Il nome della categoria è obbligatorio');
     }
 
     if (parentId !== undefined && parentId !== null) {
@@ -81,7 +81,7 @@ export async function store(req, res) {
         });
 
         if (!parent) {
-            return sendError(res, 400, 'Id categoria padre non valido');
+            return sendError(res, 400, 'ID categoria padre non valido');
         }
     }
 
