@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Stampanti 3d",
+    "image": "stampanti-3d.jpg",
+    "subcategories": [
+      {
+        "name": "Stampanti 3d - Entry level",
+        "image": "stampanti-3d-entry-level.jpg"
+      },
+      {
+        "name": "Stampanti 3d - Intermedie",
+        "image": "stampanti-3d-intermedie.jpg"
+      },
+      {
+        "name": "Stampanti 3d - Professionali",
+        "image": "stampanti-3d-professionali.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Stampanti a resina",
+    "image": "stampanti-a-resina.jpg",
+    "subcategories": [
+      {
+        "name": "Stampanti a resina - Entry level",
+        "image": "stampanti-a-resina-entry-level.jpg"
+      },
+      {
+        "name": "Stampanti a resina - Intermedie",
+        "image": "stampanti-a-resina-intermedie.jpg"
+      },
+      {
+        "name": "Stampanti a resina - Professionali",
+        "image": "stampanti-a-resina-professionali.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Filamenti",
+    "image": "filamenti.jpg",
+    "subcategories": [
+      {
+        "name": "Filamenti - PLA",
+        "image": "filamenti-pla.jpg"
+      },
+      {
+        "name": "Filamenti - PETG",
+        "image": "filamenti-petg.jpg"
+      },
+      {
+        "name": "Filamenti - ABS",
+        "image": "filamenti-abs.jpg"
+      },
+      {
+        "name": "Filamenti - TPU",
+        "image": "filamenti-tpu.jpg"
+      },
+      {
+        "name": "Filamenti - Nylon",
+        "image": "filamenti-nylon.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Liquidi resina",
+    "image": "liquidi-resina.jpg",
+    "subcategories": [
+      {
+        "name": "Liquidi resina - Standard",
+        "image": "liquidi-resina-standard.jpg"
+      },
+      {
+        "name": "Liquidi resina - ABS-like",
+        "image": "liquidi-resina-abs-like.jpg"
+      },
+      {
+        "name": "Liquidi resina - Flessibili",
+        "image": "liquidi-resina-flessibili.jpg"
+      },
+      {
+        "name": "Liquidi resina - Lavabili ad acqua",
+        "image": "liquidi-resina-lavabili-ad-acqua.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Accessori",
+    "image": "accessori.jpg",
+    "subcategories": [
+      {
+        "name": "Accessori - Ugelli",
+        "image": "accessori-ugelli.jpg"
+      },
+      {
+        "name": "Accessori - Piani di stampa",
+        "image": "accessori-piani-di-stampa.jpg"
+      },
+      {
+        "name": "Accessori - Ricambi",
+        "image": "accessori-ricambi.jpg"
+      },
+      {
+        "name": "Accessori - Post-produzione",
+        "image": "accessori-post-produzione.jpg"
+      },
+      {
+        "name": "Accessori - Manutenzione",
+        "image": "accessori-manutenzione.jpg"
+      }
+    ]
+  }
+]
